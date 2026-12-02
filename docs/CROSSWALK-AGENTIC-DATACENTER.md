@@ -112,7 +112,19 @@ Phase 3 of the producer's design is in this repository too:
   `benchmark-v1.7`, made from a clean tree at the producer's `f727a34`; every
   scenario on that version has the bytes its mapping was reviewed at. It is
   input to a review under the [federation review protocol](FEDERATION-REVIEW-PROTOCOL.md),
-  not a review, and nobody has reviewed it yet.
+  not a review.
+- **Its review,** `interop/reviews/adc-remora-benchmark-v1.7.review.json`, made by
+  `python -m conformance.producer_profile review`, which reads the card and the
+  profile as data and never runs the producer's code. Resolution: the card,
+  fetched from the producer's repository at `f727a34`, and the profile have the
+  SHA-256 the manifest names. Admission: the profile validates, its effects are
+  simulated, and the package was made from a clean tree. Inference: each
+  scenario's outcome derived again from the card agrees with the profile, and so
+  does each property's status; AACP's conclusion is `NOT_ESTABLISHED` for A, B,
+  D, E, F and G and `UNTESTED` for C, and `PASS` for none. Verdict `CONSISTENT`.
+  The review was drafted by an AI agent at the maintainer's direction, and
+  producer, subject and reviewer share one maintainer: `AUTHOR_RUN`, not
+  independent. An independent review is welcome on the same files.
 
 ## From a breach to a control
 

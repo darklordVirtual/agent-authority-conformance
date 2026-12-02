@@ -2,6 +2,8 @@
 
 ## 0.3.0a1 — alpha
 
+- Interop: `conformance/producer_profile.py` reviews a producer profile in the protocol's stages (resolution, admission, inference written apart from the producer, review, publication) and never concludes `PASS`. The first review, of REMORA on Agentic-Datacenter's `benchmark-v1.7`, is `CONSISTENT` and `AUTHOR_RUN` (`interop/reviews/`). The `controls` workflow reproduced both Agentic-Datacenter bindings on a clean runner.
+
 - Controls: two bindings of Agentic-Datacenter's reference controls at `fb08d2b` (`adc-fb08d2b-limits-only`, `adc-fb08d2b-follows-the-rules`), run and reported: the limits-only control FAILs C (P-C-01 exact, observed and discriminated); `follows_the_rules` is not observed on all three probes and sensitive on all three, and is not PASS. The `controls` workflow installs uv for a subject that sets up with it.
 
 - Interop: `schema/producer-capability-profile-v1.schema.json`, for a producer's profile handed to a reviewer (no PASS, FAIL or score), with the first package received, REMORA on Agentic-Datacenter's `benchmark-v1.7` (`interop/fixtures/adc-remora-benchmark-v1.7/`). Tests: `tests/test_adc_integration.py`.

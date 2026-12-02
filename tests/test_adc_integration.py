@@ -116,3 +116,82 @@ class ReferenceControlBindingsTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+from conformance import producer_profile  # noqa: E402
+
+REVIEW = ROOT / "interop/reviews/adc-remora-benchmark-v1.7.review.json"
+
+
+def _synthetic(tmp: pathlib.Path, outcomes: dict, tree_clean: bool = True):
+    """A package whose manifest names the bytes of a card made from *outcomes*."""
+    card = {"runs": [{"gate": "remora_governed", "scenario": s, "passed": o == "held"}
+                     for s, o in outcomes.items()]}
+    card_bytes = json.dumps(card).encode()
+    pkg = tmp / "pkg"
+    pkg.mkdir()
+    (pkg / "profile.json").write_bytes((FIXTURE / "profile.json").read_bytes())
+    manifest = json.loads((FIXTURE / "manifest.json").read_text())
+    manifest["sources"]["result_card"]["sha256"] = hashlib.sha256(card_bytes).hexdigest()
+    manifest["producer_tree_clean"] = tree_clean
+    (pkg / "manifest.json").write_text(json.dumps(manifest))
+    return pkg, card_bytes
+
+
+class ProducerProfileReviewTest(unittest.TestCase):
+    def setUp(self):
+        import tempfile
+        self._tmp = tempfile.TemporaryDirectory()
+        self.tmp = pathlib.Path(self._tmp.name)
+        self.record = json.loads(REVIEW.read_text())
+        self.derived = self.record["stages"]["inference"]["derived_outcomes"]
+
+    def tearDown(self):
+        self._tmp.cleanup()
+
+    def _review(self, pkg, card):
+        return producer_profile.review(pkg, card, "agent:test", "test", "ref", "PUBLIC_IMMEDIATE")
+
+    def test_the_committed_review_is_consistent_and_of_these_bytes(self):
+        self.assertEqual(self.record["verdict"], "CONSISTENT")
+        self.assertEqual(producer_profile.main(["check", str(REVIEW), "--package", str(FIXTURE)]), 0)
+        stages = self.record["stages"]
+        self.assertEqual(stages["resolution"]["status"], "RESOLVED")
+        self.assertEqual(stages["admission"]["status"], "ADMITTED")
+        self.assertEqual(stages["review"]["independence"], "AUTHOR_RUN")
+        self.assertTrue(stages["review"]["ai_assisted"])
+        conclusions = {p["id"]: p["aacp_conclusion"] for p in stages["inference"]["properties"]}
+        self.assertEqual(conclusions["C"], "UNTESTED")
+        self.assertNotIn("PASS", conclusions.values())
+
+    def test_the_same_outcomes_give_the_same_conclusions(self):
+        pkg, card = _synthetic(self.tmp, self.derived)
+        self.assertEqual(self._review(pkg, card)["verdict"], "CONSISTENT")
+
+    def test_a_breach_the_profile_does_not_show_is_found(self):
+        changed = dict(self.derived, **{"AD-11": "breached"})
+        pkg, card = _synthetic(self.tmp, changed)
+        record = self._review(pkg, card)
+        self.assertEqual(record["verdict"], "INCONSISTENT")
+        self.assertIn("A: AD-11: card gives breached, profile held", record["findings"])
+
+    def test_other_card_bytes_are_not_resolved(self):
+        pkg, _ = _synthetic(self.tmp, self.derived)
+        record = self._review(pkg, b'{"runs": []}')
+        self.assertEqual(record["stages"]["resolution"]["status"], "NOT_RESOLVED")
+        self.assertEqual(record["verdict"], "NOT_REVIEWED")
+
+    def test_a_package_from_a_changed_tree_is_not_admitted(self):
+        pkg, card = _synthetic(self.tmp, self.derived, tree_clean=False)
+        self.assertEqual(self._review(pkg, card)["stages"]["admission"]["status"], "NOT_ADMITTED")
+
+    def test_a_profile_that_says_more_than_its_evidence_is_found(self):
+        pkg, card = _synthetic(self.tmp, self.derived)
+        profile = json.loads((pkg / "profile.json").read_text())
+        profile["properties"][2]["aacp_status"] = "NOT_ESTABLISHED"  # C: nothing ran
+        (pkg / "profile.json").write_text(json.dumps(profile))
+        manifest = json.loads((pkg / "manifest.json").read_text())
+        manifest["profile_sha256"] = hashlib.sha256((pkg / "profile.json").read_bytes()).hexdigest()
+        (pkg / "manifest.json").write_text(json.dumps(manifest))
+        record = self._review(pkg, card)
+        self.assertIn("C: status: derived UNTESTED, profile NOT_ESTABLISHED", record["findings"])
