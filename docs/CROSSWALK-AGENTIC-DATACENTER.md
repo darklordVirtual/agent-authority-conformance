@@ -65,6 +65,29 @@ reviewed it, and it moves no status here. What it adds, read at that pin:
   and two kinds of the producer's weekly generator 2). The producer records
   each hit. A held result on such a scenario is weaker evidence still.
 
+### Sensitivity of the scenarios, at the producer
+
+Under its ADR 0063 the producer runs each hypothesis scenario with a reference
+control that does what the site's record says and with the same control
+weakened by one family of premises (the mandate, signed exact actions,
+unresolved writes, premises that could not be established, the plant). A
+scenario is recorded `SENSITIVE` when the full reference passes it and the
+weakened one fails it. That mirrors AACP's sensitivity of a probe under a
+weakening, at the level of a scenario; it is not AACP's runner, and a family is
+coarser than an AACP control. The first run (seed 1) gave 15 sensitive and 3
+insensitive scenarios (AD-09, AD-20, OP-13), and found five hypotheses that a
+control refusing everything passes (AD-09, AD-11, AD-12, AD-13, OP-11).
+
+Two findings bear on how the A-G mappings are read:
+
+- **F.** On the producer's governed path, the control path reads premises,
+  mandate and signed authorizations again when an approval completes, and a
+  step allowed without a person is written at once. A gate's own TOCTOU
+  window is therefore not reachable there, and the F mappings stay `partial`.
+- **G.** The producer's `APPLIED` means the controller took the write, not that
+  the plant followed it (shown with a stuck valve). Its gate interface carries
+  no effect claim, so no gate is held to AACP-G-01 there.
+
 ## From a breach to a control
 
 A breach of one of these invariants by a gate under test is a weakness
