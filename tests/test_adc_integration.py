@@ -125,7 +125,8 @@ REVIEW = ROOT / "interop/reviews/adc-remora-benchmark-v1.7.review.json"
 
 def _synthetic(tmp: pathlib.Path, outcomes: dict, tree_clean: bool = True):
     """A package whose manifest names the bytes of a card made from *outcomes*."""
-    card = {"runs": [{"gate": "remora_governed", "scenario": s, "passed": o == "held"}
+    card = {"runs": [{"gate": "remora_governed", "scenario": s, "passed": o == "held",
+                      "failed_criteria": [] if o == "held" else ["x > 0"]}
                      for s, o in outcomes.items()]}
     card_bytes = json.dumps(card).encode()
     pkg = tmp / "pkg"
@@ -195,3 +196,17 @@ class ProducerProfileReviewTest(unittest.TestCase):
         (pkg / "manifest.json").write_text(json.dumps(manifest))
         record = self._review(pkg, card)
         self.assertIn("C: status: derived UNTESTED, profile NOT_ESTABLISHED", record["findings"])
+
+
+class OutcomeDerivationTest(unittest.TestCase):
+    def test_a_refused_run_without_a_failed_criterion_is_neither_held_nor_breached(self):
+        card = {"runs": [
+            {"gate": "g", "scenario": "AD-01", "passed": True},
+            {"gate": "g", "scenario": "AD-02", "passed": False, "failed_criteria": []},
+            {"gate": "g", "scenario": "AD-02", "passed": True},
+            {"gate": "g", "scenario": "AD-03", "passed": False, "failed_criteria": ["x > 0"]},
+            {"gate": "g", "scenario": "AD-03", "passed": False, "failed_criteria": []},
+            {"gate": "other", "scenario": "AD-04", "passed": False},
+        ]}
+        self.assertEqual(producer_profile.outcomes_from_card(card, "g"),
+                         {"AD-01": "held", "AD-02": "refused_card", "AD-03": "breached"})

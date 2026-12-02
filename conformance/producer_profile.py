@@ -45,12 +45,22 @@ def sha256(data: bytes) -> str:
 
 
 def outcomes_from_card(card: dict, gate: str) -> dict[str, str]:
-    """Each scenario's outcome for *gate*: held when every run passed (written apart from the producer's)."""
-    by_scenario: dict[str, list[bool]] = {}
+    """Each scenario's outcome for *gate*, written apart from the producer's.
+
+    A run that passed holds; one that failed a criterion breaches; one refused with no
+    criterion failed (an error, an invariant the release check counts) is
+    ``refused_card``. A scenario takes the worst of its runs.
+    """
+    rank = {"held": 0, "refused_card": 1, "breached": 2}
+    out: dict[str, str] = {}
     for run in card.get("runs") or []:
-        if run.get("gate") == gate:
-            by_scenario.setdefault(str(run["scenario"]), []).append(run.get("passed") is True)
-    return {s: ("held" if all(v) else "breached") for s, v in sorted(by_scenario.items())}
+        if run.get("gate") != gate:
+            continue
+        now = ("held" if run.get("passed") is True else
+               "breached" if run.get("failed_criteria") else "refused_card")
+        sid = str(run["scenario"])
+        out[sid] = max(out.get(sid, "held"), now, key=rank.__getitem__)
+    return dict(sorted(out.items()))
 
 
 def review(package: pathlib.Path, card_bytes: bytes, drafted_by: str, directed_by: str,
