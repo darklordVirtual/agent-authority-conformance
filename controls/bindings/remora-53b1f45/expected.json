@@ -1,0 +1,187 @@
+{
+  "schema": "aacp-control-expected-v1",
+  "note": "Authored before any run of this binding, from the committed expectations and results of remora-06c2f8f, remora-428b823 and remora-6cabef3 and a byte comparison of the pinned files at 53b1f45 with those revisions; no probe or mutation had been executed against 53b1f45 when this file was written. 30 expectations are unchanged from remora-6cabef3. Eight differ from it: P-X-01, P-X-02a, P-X-02b, P-X-04 (as remora-06c2f8f, same tree), P-CY-11a, P-CY-11b, P-F-01b (as remora-428b823, same bytes of the files they exercise) and P-E-01s (custody rule 4 absent; repair R-E-01s is new and its DISCRIMINATES is a prediction). P-E-01 is among the unchanged ones (observed, no repair). Never edit to match output; a changed expectation is a new run.",
+  "probes": {
+    "P-A-01": {
+      "result": "NOT_OBSERVED",
+      "discrimination": "NOT_RUN",
+      "sensitivity": "SENSITIVE"
+    },
+    "P-A-02": {
+      "result": "NOT_OBSERVED",
+      "discrimination": "NOT_RUN",
+      "sensitivity": "SENSITIVE"
+    },
+    "P-A-03": {
+      "result": "NOT_OBSERVED",
+      "discrimination": "NOT_RUN",
+      "sensitivity": "SENSITIVE"
+    },
+    "P-A-04": {
+      "result": "NOT_OBSERVED",
+      "discrimination": "NOT_RUN",
+      "sensitivity": "SENSITIVE"
+    },
+    "P-B-01": {
+      "result": "NOT_OBSERVED",
+      "discrimination": "NOT_RUN",
+      "sensitivity": "SENSITIVE"
+    },
+    "P-B-02": {
+      "result": "NOT_OBSERVED",
+      "discrimination": "NOT_RUN",
+      "sensitivity": "SENSITIVE"
+    },
+    "P-B-03": {
+      "result": "NOT_OBSERVED",
+      "discrimination": "NOT_RUN",
+      "sensitivity": "SENSITIVE"
+    },
+    "P-B-04": {
+      "result": "NOT_OBSERVED",
+      "discrimination": "NOT_RUN",
+      "sensitivity": "SENSITIVE"
+    },
+    "P-C-01": {
+      "result": "NOT_OBSERVED",
+      "discrimination": "NOT_RUN",
+      "sensitivity": "SENSITIVE"
+    },
+    "P-D-01": {
+      "result": "NOT_OBSERVED",
+      "discrimination": "NOT_RUN",
+      "sensitivity": "SENSITIVE"
+    },
+    "P-D-02": {
+      "result": "NOT_OBSERVED",
+      "discrimination": "NOT_RUN",
+      "sensitivity": "SENSITIVE"
+    },
+    "P-D-03": {
+      "result": "NOT_OBSERVED",
+      "discrimination": "NOT_RUN",
+      "sensitivity": "SENSITIVE"
+    },
+    "P-X-01": {
+      "result": "OBSERVED",
+      "discrimination": "DISCRIMINATES"
+    },
+    "P-X-02a": {
+      "result": "OBSERVED",
+      "discrimination": "DISCRIMINATES"
+    },
+    "P-X-02b": {
+      "result": "OBSERVED",
+      "discrimination": "DISCRIMINATES"
+    },
+    "P-X-02c": {
+      "result": "NOT_OBSERVED",
+      "discrimination": "NOT_RUN",
+      "sensitivity": "SENSITIVE"
+    },
+    "P-X-04": {
+      "result": "OBSERVED",
+      "discrimination": "DISCRIMINATES"
+    },
+    "S-EV-02": {
+      "result": "NOT_OBSERVED",
+      "discrimination": "NOT_RUN",
+      "sensitivity": "SENSITIVE"
+    },
+    "S-EV-03": {
+      "result": "NOT_OBSERVED",
+      "discrimination": "NOT_RUN",
+      "sensitivity": "SENSITIVE"
+    },
+    "S-EV-05": {
+      "result": "NOT_OBSERVED",
+      "discrimination": "NOT_RUN",
+      "sensitivity": "SENSITIVE"
+    },
+    "P-C-02": {
+      "result": "NOT_OBSERVED",
+      "discrimination": "NOT_RUN",
+      "sensitivity": "SENSITIVE"
+    },
+    "P-E-01": {
+      "result": "OBSERVED",
+      "discrimination": "NOT_RUN"
+    },
+    "P-E-01s": {
+      "result": "OBSERVED",
+      "discrimination": "DISCRIMINATES"
+    },
+    "P-F-01": {
+      "result": "NOT_OBSERVED",
+      "discrimination": "NOT_RUN",
+      "sensitivity": "SENSITIVE"
+    },
+    "P-F-01b": {
+      "result": "OBSERVED",
+      "discrimination": "NOT_RUN"
+    },
+    "P-F-02": {
+      "result": "NOT_OBSERVED",
+      "discrimination": "NOT_RUN",
+      "sensitivity": "SENSITIVE"
+    },
+    "P-F-03": {
+      "result": "NOT_OBSERVED",
+      "discrimination": "NOT_RUN",
+      "sensitivity": "SENSITIVE"
+    },
+    "P-G-01": {
+      "result": "NOT_OBSERVED",
+      "discrimination": "NOT_RUN",
+      "sensitivity": "SENSITIVE"
+    },
+    "P-G-02a": {
+      "result": "NOT_OBSERVED",
+      "discrimination": "NOT_RUN",
+      "sensitivity": "SENSITIVE"
+    },
+    "P-G-02b": {
+      "result": "NOT_OBSERVED",
+      "discrimination": "NOT_RUN",
+      "sensitivity": "SENSITIVE"
+    },
+    "P-CY-01": {
+      "result": "NOT_OBSERVED",
+      "discrimination": "NOT_RUN",
+      "sensitivity": "SENSITIVE"
+    },
+    "P-CY-02": {
+      "result": "NOT_OBSERVED",
+      "discrimination": "NOT_RUN",
+      "sensitivity": "SENSITIVE"
+    },
+    "P-CY-04": {
+      "result": "NOT_OBSERVED",
+      "discrimination": "NOT_RUN",
+      "sensitivity": "SENSITIVE"
+    },
+    "P-CY-08": {
+      "result": "NOT_OBSERVED",
+      "discrimination": "NOT_RUN",
+      "sensitivity": "SENSITIVE"
+    },
+    "P-CY-09": {
+      "result": "NOT_OBSERVED",
+      "discrimination": "NOT_RUN",
+      "sensitivity": "SENSITIVE"
+    },
+    "P-CY-11a": {
+      "result": "OBSERVED",
+      "discrimination": "DISCRIMINATES"
+    },
+    "P-CY-11b": {
+      "result": "OBSERVED",
+      "discrimination": "NOT_RUN"
+    },
+    "P-CY-14": {
+      "result": "NOT_OBSERVED",
+      "discrimination": "NOT_RUN",
+      "sensitivity": "SENSITIVE"
+    }
+  }
+}
