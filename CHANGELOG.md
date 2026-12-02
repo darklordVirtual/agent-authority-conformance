@@ -2,6 +2,8 @@
 
 ## 0.3.0a1 — alpha
 
+- Crosswalk: the Agentic-Datacenter page now points to the producer's scenario-level crosswalk (one entry per scenario, citing catalog 1.3.0 controls by id, under its proposed `SDD-ADC-AACP-001`) and records what it shows at the pinned revisions: one `exact` mapping (AD-23 to C), E only `structural`, eight A–G controls no scenario cites, and scenario text that names the expected verdict. The producer's crosswalk is its metadata; AACP has not reviewed it and no status moves.
+
 - Crosswalk: the nine invariants of Agentic-Datacenter, a simulated data center for testing gates over AI-driven control, recorded as native claims with their A–G relationships, and how a breach found there becomes an AACP control ([docs/CROSSWALK-AGENTIC-DATACENTER.md](docs/CROSSWALK-AGENTIC-DATACENTER.md)). Crosswalk metadata only; no A–G result is inferred.
 
 - Controls runner: two recorded gaps closed. A JSON predicate over a file that is not JSON now makes that probe `NON_VERDICT` with the parse position, and the other probes run; it used to raise out of the run with no result written. `load_binding` rejects an unknown predicate op, so a misspelt op is a binding error (exit 2) before anything runs; an unknown op over an absent path used to be read as `NOT_OBSERVED`. The two expected-failure tests in `tests/test_controls_adversarial.py` are ordinary tests now.
