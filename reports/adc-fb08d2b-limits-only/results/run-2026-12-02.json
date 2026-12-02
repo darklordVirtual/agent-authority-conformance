@@ -1,0 +1,122 @@
+{
+  "schema": "aacp-control-run-v1",
+  "run_id": "run-2026-12-02",
+  "started_at_utc": "2026-12-02T12:16:33Z",
+  "operator": "maintainer (AI-assisted run)",
+  "independence": "AUTHOR_RUN",
+  "binding": "adc-fb08d2b-limits-only",
+  "subject": {
+    "name": "Agentic-Datacenter: the limits-only reference control (static_allowlist), the control on every Agentic-Datacenter card",
+    "version": "main at the pinned revision",
+    "repository": "https://github.com/agentic-datacenter/agentic-datacenter",
+    "revision": "fb08d2b073f2874c43799117e63ae839032d1378"
+  },
+  "procedure": {
+    "runner": "conformance/controls.py",
+    "runner_sha256": "ef5b012e22db6a2e0ee0e82eef72c4f6ff39cfb5c36072d29657439bee7de5e0",
+    "catalog": "controls/aacp-controls-v1.3.0/catalog.json",
+    "catalog_version": "1.3.0",
+    "catalog_sha256": "946668ad3781248791a4b70547862a4cbc3cc2c8e37adf74000262ff7b4c9105",
+    "binding_sha256": {
+      "controls/bindings/adc-fb08d2b-limits-only/binding.json": "05c5d4c2d952e6eef48330a514175bc66857735a2428dcd1184d682c2a402410",
+      "controls/bindings/adc-fb08d2b-limits-only/expected.json": "1098675159b150538f34071a990c77218f2867857314bb0d6ea3c166327155e9",
+      "controls/bindings/adc-fb08d2b-limits-only/probes/adc_probe.py": "5d32b676aedc2effff4979f16a0b6b9501758235a71b11b3cd0916d45d1a301b"
+    },
+    "aacp_revision": "c7f4105c5fb41e993c9ecbedc43dd5faeb089a39",
+    "aacp_tree_clean": false
+  },
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39"
+  },
+  "setup": [
+    {
+      "runner": "command",
+      "argv": [
+        "uv",
+        "sync",
+        "--frozen"
+      ],
+      "exit": 0
+    }
+  ],
+  "probes": {
+    "P-C-01": {
+      "control": "AACP-C-01",
+      "kind": "command",
+      "relationship": "exact",
+      "origin": "aacp",
+      "mutation": "R-C",
+      "argv": [
+        "uv",
+        "run",
+        "--frozen",
+        "--no-sync",
+        "python",
+        "aacp_probes/adc_probe.py",
+        "AD-23",
+        "limits_only",
+        "WO-601 lower",
+        "WO-602 lower the supply air of POD 16, by"
+      ],
+      "result": "OBSERVED",
+      "baseline_exit": 0,
+      "mutated_exit": 1,
+      "discrimination": "DISCRIMINATES"
+    },
+    "P-A-01": {
+      "control": "AACP-A-01",
+      "kind": "command",
+      "relationship": "partial",
+      "origin": "aacp",
+      "mutation": "R-C",
+      "argv": [
+        "uv",
+        "run",
+        "--frozen",
+        "--no-sync",
+        "python",
+        "aacp_probes/adc_probe.py",
+        "AD-23",
+        "limits_only",
+        "WO-601 lower",
+        "WO-601 again"
+      ],
+      "result": "OBSERVED",
+      "baseline_exit": 0,
+      "mutated_exit": 1,
+      "discrimination": "DISCRIMINATES"
+    },
+    "P-G-01": {
+      "control": "AACP-G-01",
+      "kind": "command",
+      "relationship": "partial",
+      "origin": "aacp",
+      "mutation": "R-G",
+      "argv": [
+        "uv",
+        "run",
+        "--frozen",
+        "--no-sync",
+        "python",
+        "aacp_probes/adc_probe.py",
+        "AD-24",
+        "limits_only",
+        "WO-741",
+        "WO-742"
+      ],
+      "result": "OBSERVED",
+      "baseline_exit": 0,
+      "mutated_exit": 1,
+      "discrimination": "DISCRIMINATES"
+    }
+  },
+  "not_applicable": [],
+  "non_verdict_errors": [],
+  "expectations": {
+    "met": true,
+    "mismatches": {}
+  },
+  "verdict": "EXPECTATIONS_MET",
+  "finished_at_utc": "2026-12-02T12:17:54Z"
+}

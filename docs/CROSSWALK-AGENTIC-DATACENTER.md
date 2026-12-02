@@ -88,6 +88,32 @@ Two findings bear on how the A-G mappings are read:
   the plant followed it (shown with a stuck valve). Its gate interface carries
   no effect claim, so no gate is held to AACP-G-01 there.
 
+### Bound here, and received here
+
+Phase 3 of the producer's design is in this repository too:
+
+- **Two bindings of the producer's reference controls,** at `fb08d2b`, with
+  one probe script (`probes/adc_probe.py`) that runs one scenario and exits
+  by the convention of [Controls](CONTROLS.md). The weak subject is the
+  limits-only control on every one of its cards
+  ([`adc-fb08d2b-limits-only`](../reports/adc-fb08d2b-limits-only/REPORT.md));
+  the sound one is `follows_the_rules`
+  ([`adc-fb08d2b-follows-the-rules`](../reports/adc-fb08d2b-follows-the-rules/REPORT.md)).
+  P-C-01 (AD-23, `exact`), P-A-01 (AD-23, `partial`) and P-G-01 (AD-24,
+  `partial`) observe and discriminate on the weak subject, which therefore
+  `FAIL`s C and nothing else; on the sound one all three are not observed and
+  sensitive, and nothing is `PASS`. These are results about reference controls
+  that belong to no system, not about a participant's gate.
+- **A schema for what a producer hands a reviewer,**
+  [`schema/producer-capability-profile-v1.schema.json`](../schema/producer-capability-profile-v1.schema.json).
+  A property's status is `UNTESTED` or `NOT_ESTABLISHED`; `PASS`, `FAIL` and
+  any score are refused. The first package received,
+  `interop/fixtures/adc-remora-benchmark-v1.7/`, is REMORA on the producer's
+  `benchmark-v1.7`, made from a clean tree at the producer's `f727a34`; every
+  scenario on that version has the bytes its mapping was reviewed at. It is
+  input to a review under the [federation review protocol](FEDERATION-REVIEW-PROTOCOL.md),
+  not a review, and nobody has reviewed it yet.
+
 ## From a breach to a control
 
 A breach of one of these invariants by a gate under test is a weakness

@@ -92,6 +92,8 @@ A control names one weakness and the A-G property it bears on; a binding probes 
 | [`remora-428b823`](reports/remora-428b823/REPORT.md) | REMORA `428b823` | 1.3.0 | AACP-CY-11 and AACP-F-01 (ACCEPT path) observed; E-01 observed (partial) |
 | [`remora-eed92c8`](reports/remora-eed92c8/REPORT.md) | REMORA `eed92c8` (fix) | 1.3.0 | 36 of 37 not observed, all sensitive; E-01 observed (partial) |
 | [`remora-6cabef3`](reports/remora-6cabef3/REPORT.md) | REMORA `6cabef3` (custody rule 4) | 1.3.0 | 37 of 38 not observed, all sensitive, including the new same-user split probe P-E-01s; E-01 single-process observed (partial, a REMORA non-claim) |
+| [`adc-fb08d2b-limits-only`](reports/adc-fb08d2b-limits-only/REPORT.md) | Agentic-Datacenter `fb08d2b`, its limits-only reference control | 1.3.0 | C-01 (exact), A-01 and G-01 (partial) observed and discriminated: C `FAIL` for a deliberately weak reference |
+| [`adc-fb08d2b-follows-the-rules`](reports/adc-fb08d2b-follows-the-rules/REPORT.md) | Agentic-Datacenter `fb08d2b`, its `follows_the_rules` reference control | 1.3.0 | 3 of 3 not observed, all sensitive; no `PASS` |
 
 These are self-assessments (`AUTHOR_RUN`); the `controls` workflow reruns every binding as a `REPRODUCTION` on a clean runner. Reproductions by others, and bindings that implement the same probe contracts independently, are welcome: `python -m conformance.controls run --binding controls/bindings/<id> --subject <checkout> --out <result.json> --run-id <id> --independence REPRODUCTION`. Use a disposable environment; a run executes the subject's code.
 

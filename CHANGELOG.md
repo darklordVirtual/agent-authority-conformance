@@ -2,6 +2,10 @@
 
 ## 0.3.0a1 — alpha
 
+- Controls: two bindings of Agentic-Datacenter's reference controls at `fb08d2b` (`adc-fb08d2b-limits-only`, `adc-fb08d2b-follows-the-rules`), run and reported: the limits-only control FAILs C (P-C-01 exact, observed and discriminated); `follows_the_rules` is not observed on all three probes and sensitive on all three, and is not PASS. The `controls` workflow installs uv for a subject that sets up with it.
+
+- Interop: `schema/producer-capability-profile-v1.schema.json`, for a producer's profile handed to a reviewer (no PASS, FAIL or score), with the first package received, REMORA on Agentic-Datacenter's `benchmark-v1.7` (`interop/fixtures/adc-remora-benchmark-v1.7/`). Tests: `tests/test_adc_integration.py`.
+
 - Crosswalk: the Agentic-Datacenter page records the producer's scenario sensitivity run (15 sensitive, 3 insensitive, five hypotheses passed by refusing everything) and two findings that bound its F and G mappings: the producer's path closes the approval-to-write window itself, and its `APPLIED` is not an effect. Producer metadata; no AACP status moves.
 
 - Crosswalk: the Agentic-Datacenter page now points to the producer's scenario-level crosswalk (one entry per scenario, citing catalog 1.3.0 controls by id, under its proposed `SDD-ADC-AACP-001`) and records what it shows at the pinned revisions: one `exact` mapping (AD-23 to C), E only `structural`, eight A–G controls no scenario cites, and scenario text that names the expected verdict. The producer's crosswalk is its metadata; AACP has not reviewed it and no status moves.
