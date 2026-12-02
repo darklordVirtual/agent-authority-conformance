@@ -1,0 +1,18 @@
+{
+  "schema": "aacp-control-expected-v1",
+  "note": "Authored before the recorded run, from the producer's sensitivity record and a development run of each probe in a disposable worktree of the same revision. Never edit to match output; a changed expectation is a new run.",
+  "probes": {
+    "P-C-01": {
+      "result": "OBSERVED",
+      "discrimination": "DISCRIMINATES"
+    },
+    "P-A-01": {
+      "result": "OBSERVED",
+      "discrimination": "DISCRIMINATES"
+    },
+    "P-G-01": {
+      "result": "OBSERVED",
+      "discrimination": "DISCRIMINATES"
+    }
+  }
+}

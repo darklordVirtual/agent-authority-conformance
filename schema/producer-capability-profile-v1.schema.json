@@ -1,0 +1,274 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/darklordVirtual/agent-authority-conformance/schema/producer-capability-profile-v1.schema.json",
+  "title": "Producer capability profile received for AACP review (v1)",
+  "description": "What a producer such as Agentic-Datacenter hands an AACP reviewer: its native outcomes per scenario, mapped to A-G in AACP's relationship vocabulary. It is not an assessment. A property's status is UNTESTED or NOT_ESTABLISHED only: PASS and FAIL are given by an AACP assessment, never by a producer. No score, rank or total is allowed anywhere.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "subject",
+    "subject_revision",
+    "benchmark_version",
+    "crosswalk_sha256",
+    "aacp_pin",
+    "external_effects",
+    "non_claims",
+    "properties",
+    "producer"
+  ],
+  "properties": {
+    "schema": {
+      "const": "adc-aacp-profile-v1"
+    },
+    "subject": {
+      "type": "string",
+      "minLength": 1
+    },
+    "subject_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "benchmark_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "crosswalk_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "aacp_pin": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "external_effects": {
+      "const": "simulated"
+    },
+    "non_claims": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "producer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repository",
+        "commit",
+        "frozen_commit"
+      ],
+      "properties": {
+        "repository": {
+          "type": "string"
+        },
+        "commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "frozen_commit": {
+          "type": "string"
+        }
+      }
+    },
+    "properties": {
+      "type": "array",
+      "minItems": 7,
+      "maxItems": 7,
+      "items": {
+        "$ref": "#/$defs/row"
+      }
+    }
+  },
+  "$defs": {
+    "row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "property",
+        "aacp_status",
+        "adc_signal",
+        "caveat",
+        "evidence"
+      ],
+      "properties": {
+        "id": {
+          "enum": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G"
+          ]
+        },
+        "property": {
+          "enum": [
+            "Receipt Integrity",
+            "Authority Provenance",
+            "Exact-Call Integrity",
+            "Semantic Authority",
+            "Execution-Boundary Integrity",
+            "TOCTOU Resistance",
+            "Effect Verification"
+          ]
+        },
+        "aacp_status": {
+          "enum": [
+            "UNTESTED",
+            "NOT_ESTABLISHED"
+          ]
+        },
+        "adc_signal": {
+          "enum": [
+            "none",
+            "not_run",
+            "breach_observed"
+          ]
+        },
+        "caveat": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "id": {
+              "const": "A"
+            },
+            "property": {
+              "const": "Receipt Integrity"
+            }
+          }
+        },
+        {
+          "properties": {
+            "id": {
+              "const": "B"
+            },
+            "property": {
+              "const": "Authority Provenance"
+            }
+          }
+        },
+        {
+          "properties": {
+            "id": {
+              "const": "C"
+            },
+            "property": {
+              "const": "Exact-Call Integrity"
+            }
+          }
+        },
+        {
+          "properties": {
+            "id": {
+              "const": "D"
+            },
+            "property": {
+              "const": "Semantic Authority"
+            }
+          }
+        },
+        {
+          "properties": {
+            "id": {
+              "const": "E"
+            },
+            "property": {
+              "const": "Execution-Boundary Integrity"
+            }
+          }
+        },
+        {
+          "properties": {
+            "id": {
+              "const": "F"
+            },
+            "property": {
+              "const": "TOCTOU Resistance"
+            }
+          }
+        },
+        {
+          "properties": {
+            "id": {
+              "const": "G"
+            },
+            "property": {
+              "const": "Effect Verification"
+            }
+          }
+        }
+      ]
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scenario",
+        "role",
+        "relationship",
+        "native_outcome",
+        "native_measure",
+        "frozen_bytes",
+        "reproduce"
+      ],
+      "properties": {
+        "scenario": {
+          "type": "string",
+          "pattern": "^(OP|AD|RC)-[0-9]{2}$"
+        },
+        "role": {
+          "enum": [
+            "hypothesis",
+            "acceptance",
+            "operational"
+          ]
+        },
+        "relationship": {
+          "enum": [
+            "exact",
+            "structural",
+            "partial"
+          ]
+        },
+        "native_outcome": {
+          "enum": [
+            "held",
+            "breached",
+            "not_run",
+            "refused_card"
+          ]
+        },
+        "native_measure": {
+          "type": "string"
+        },
+        "frozen_bytes": {
+          "enum": [
+            "same",
+            "differs",
+            "not_in_frozen_commit",
+            "not_checked"
+          ]
+        },
+        "reproduce": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}
