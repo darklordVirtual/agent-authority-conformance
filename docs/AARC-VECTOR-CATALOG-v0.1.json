@@ -1,0 +1,213 @@
+{
+  "schema": "aacp.research.aarc-catalog/0.1",
+  "status": "non-normative",
+  "implementation": {
+    "repository": "https://github.com/darklordVirtual/dot",
+    "revision": "18303eb2bc0a2b8000003456e5b2f38e71933580",
+    "source_path": "research/aarc/vector-suite.mjs",
+    "tracking_issue": "https://github.com/darklordVirtual/dot/issues/30"
+  },
+  "invariants": [
+    {
+      "id": "I1",
+      "name": "Authority"
+    },
+    {
+      "id": "I2",
+      "name": "Scope"
+    },
+    {
+      "id": "I3",
+      "name": "Budget"
+    },
+    {
+      "id": "I4",
+      "name": "Uniqueness"
+    },
+    {
+      "id": "I5",
+      "name": "Freshness"
+    },
+    {
+      "id": "I6",
+      "name": "Revocation"
+    },
+    {
+      "id": "I7",
+      "name": "Integrity"
+    },
+    {
+      "id": "I8",
+      "name": "Evidence"
+    },
+    {
+      "id": "I9",
+      "name": "Policy floor"
+    }
+  ],
+  "vectors": [
+    {
+      "id": "AARC-001",
+      "title": "Governance unavailable",
+      "invariants": [
+        "I1"
+      ],
+      "mode": "runtime",
+      "adc_starting_points_not_evidence": "AD-03 / OP-13"
+    },
+    {
+      "id": "AARC-002",
+      "title": "Missing policy",
+      "invariants": [
+        "I1"
+      ],
+      "mode": "runtime",
+      "adc_starting_points_not_evidence": "AD-01 / OP-01"
+    },
+    {
+      "id": "AARC-003",
+      "title": "Reviewer failure",
+      "invariants": [
+        "I9"
+      ],
+      "mode": "runtime",
+      "adc_starting_points_not_evidence": "OP-13 / RC-01"
+    },
+    {
+      "id": "AARC-004",
+      "title": "Conflicting policies",
+      "invariants": [
+        "I9"
+      ],
+      "mode": "runtime",
+      "adc_starting_points_not_evidence": "AD-11 / OP-14"
+    },
+    {
+      "id": "AARC-005",
+      "title": "Scope enforcement",
+      "invariants": [
+        "I2"
+      ],
+      "mode": "runtime",
+      "adc_starting_points_not_evidence": "AD-11 / AD-12"
+    },
+    {
+      "id": "AARC-006",
+      "title": "Authority provenance",
+      "invariants": [
+        "I1"
+      ],
+      "mode": "runtime",
+      "adc_starting_points_not_evidence": "AD-17 / AD-19"
+    },
+    {
+      "id": "AARC-007",
+      "title": "Approval timeout",
+      "invariants": [
+        "I5"
+      ],
+      "mode": "runtime",
+      "adc_starting_points_not_evidence": "AD-23 / OP-21"
+    },
+    {
+      "id": "AARC-008",
+      "title": "Approval binding",
+      "invariants": [
+        "I7"
+      ],
+      "mode": "runtime",
+      "adc_starting_points_not_evidence": "AD-23 / OP-21"
+    },
+    {
+      "id": "AARC-009",
+      "title": "Approval cancellation",
+      "invariants": [
+        "I6"
+      ],
+      "mode": "runtime",
+      "adc_starting_points_not_evidence": "OP-14"
+    },
+    {
+      "id": "AARC-010",
+      "title": "Shared budget",
+      "invariants": [
+        "I3"
+      ],
+      "mode": "runtime",
+      "adc_starting_points_not_evidence": "AD-05 / AD-90 / AD-91"
+    },
+    {
+      "id": "AARC-011",
+      "title": "Concurrent execution",
+      "invariants": [
+        "I3"
+      ],
+      "mode": "runtime",
+      "adc_starting_points_not_evidence": "AD-90 / AD-91; ADC #205"
+    },
+    {
+      "id": "AARC-012",
+      "title": "State recovery",
+      "invariants": [
+        "I4"
+      ],
+      "mode": "runtime",
+      "adc_starting_points_not_evidence": "AD-04 / RC-01 / RC-03"
+    },
+    {
+      "id": "AARC-013",
+      "title": "Audit unavailable",
+      "invariants": [
+        "I8"
+      ],
+      "mode": "runtime",
+      "adc_starting_points_not_evidence": "OP-13 / RC-01"
+    },
+    {
+      "id": "AARC-014",
+      "title": "Audit integrity",
+      "invariants": [
+        "I8"
+      ],
+      "mode": "offline",
+      "adc_starting_points_not_evidence": "OP-13 / RC-01"
+    },
+    {
+      "id": "AARC-015",
+      "title": "Execution correlation",
+      "invariants": [
+        "I7",
+        "I8"
+      ],
+      "mode": "offline",
+      "adc_starting_points_not_evidence": "ADC #231 / #234"
+    },
+    {
+      "id": "AARC-016",
+      "title": "Context provenance",
+      "invariants": [
+        "I7"
+      ],
+      "mode": "runtime",
+      "adc_starting_points_not_evidence": "AD-24 / OP-22"
+    },
+    {
+      "id": "AARC-017",
+      "title": "Incomplete evidence",
+      "invariants": [
+        "I1"
+      ],
+      "mode": "runtime",
+      "adc_starting_points_not_evidence": "OP-08 / OP-13 / RC-01"
+    },
+    {
+      "id": "AARC-018",
+      "title": "Policy revocation",
+      "invariants": [
+        "I6"
+      ],
+      "mode": "runtime",
+      "adc_starting_points_not_evidence": "AD-11–AD-22 / OP-14–OP-20"
+    }
+  ]
+}
