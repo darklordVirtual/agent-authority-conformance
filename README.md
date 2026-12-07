@@ -188,6 +188,16 @@ A schema-valid v0.2 skeleton that grants no credit, also committed as [`examples
 
 The v0.2 evidence-sufficiency distinction is informed by [CoSAI/OASIS WS4 RFC #189](https://github.com/cosai-oasis/ws4-secure-design-agentic-systems/issues/189). The link does not imply CoSAI adoption or endorsement.
 
+## Research citation and attribution
+
+AACP follows the [FORCE11 Software Citation Principles](https://doi.org/10.7717/peerj-cs.86) and the [Software Citation Checklist for Developers](https://doi.org/10.5281/zenodo.3482769) as scholarly good practice. Use [CITATION.cff](CITATION.cff) to cite the project, including when its research software is reused in new software.
+
+Identify the exact version and full Git commit of the specification, control catalog, reference implementation, test vectors, profiles or [Bounded Claim Reproduction method](METHOD.md) actually used. Prefer a published version-specific DOI; otherwise use a permanent commit link and the relevant paths or artifact IDs, with digests where available. Cite the assessed implementation and published evidence separately, respecting its scope and claim ceiling. Unreleased reports are not citable.
+
+Distinguish original contributions from reused or adapted material, credit the relevant authors and contributors, and preserve applicable license notices. AACP applies the same practice to external research, implementations and evidence on which it relies; no implementation receives privileged treatment.
+
+Citation does not establish certification, endorsement, independent verification, conformance or permission to redistribute. These scholarly guidelines add no conditions to Apache-2.0 or to assessment, admission or publication rules. Existing artifact pins and frozen versions remain unchanged.
+
 ## Contributing
 
 The most useful contributions sharpen boundaries rather than broaden claims: adversarial examples showing two properties are not separable, reproducible fixtures, assessments of unrelated runtimes, evidence that a definition favours one architecture, and dimensions A–G cannot represent. See [CONTRIBUTING.md](CONTRIBUTING.md).
