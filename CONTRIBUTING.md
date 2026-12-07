@@ -11,6 +11,10 @@ AACP is intentionally conservative. The project improves when a contribution mak
 - Replace `REPORTED` evidence with an immutable, independently resolvable artifact.
 - Challenge a `PASS` whose evidence does not directly exercise the claimed property.
 
+## Research citation and source attribution
+
+Follow the [research citation and attribution guidance](README.md#research-citation-and-attribution). For reused or adapted material, identify the original source, exact revision and relevant artifact paths or IDs and digests where available; explain modifications, credit contributors, preserve applicable notices and disclose unresolved attribution or rights questions. Keep the producer, consumer and evidence sources distinct. Do not invent missing authors, DOI values, permissions or independence claims. Do not alter frozen fixtures, evidence pins or published records merely to update a citation.
+
 ## Evidence rules
 
 For a proposed `PASS`, include:

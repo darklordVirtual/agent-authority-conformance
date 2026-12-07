@@ -1,0 +1,19 @@
+{
+  "title": "Agent Authority Conformance Profiles (AACP)",
+  "description": "Implementation-neutral profiles, reference software and bounded evidence methodology for assessing authority and execution control in agent systems. AACP does not certify or rank implementations.",
+  "creators": [
+    {
+      "name": "Skogbrott, Stian",
+      "orcid": "0009-0007-0632-0100"
+    }
+  ],
+  "upload_type": "software",
+  "license": "Apache-2.0",
+  "keywords": [
+    "agent authority",
+    "conformance",
+    "AI governance",
+    "bounded claim reproduction",
+    "execution assurance"
+  ]
+}

@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use AACP in research or software, please cite this project and identify the exact version or commit and artifacts used."
+title: "Agent Authority Conformance Profiles (AACP)"
+type: software
+authors:
+  - family-names: Skogbrott
+    given-names: Stian
+    orcid: "https://orcid.org/0009-0007-0632-0100"
+abstract: >-
+  Implementation-neutral profiles, reference software and bounded evidence methodology for assessing authority and execution control in agent systems. AACP does not certify or rank implementations.
+repository-code: "https://github.com/darklordVirtual/agent-authority-conformance"
+url: "https://github.com/darklordVirtual/agent-authority-conformance"
+license: Apache-2.0
+keywords:
+  - agent authority
+  - conformance
+  - AI governance
+  - bounded claim reproduction
+  - execution assurance
+# Add verified DOI metadata after archiving; cite the version actually used.
