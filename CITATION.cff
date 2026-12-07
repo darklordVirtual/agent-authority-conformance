@@ -17,4 +17,8 @@ keywords:
   - AI governance
   - bounded claim reproduction
   - execution assurance
-# Add verified DOI metadata after archiving; cite the version actually used.
+doi: "10.5281/zenodo.24954774"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24954775"
+    description: "Archived source snapshot (research-archive-2026-12-07)"
