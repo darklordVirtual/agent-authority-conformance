@@ -1,0 +1,9 @@
+{
+  "inv-non-boolean-validity": "INVALID_INPUT",
+  "neg-all-alternatives-invalid": "NOT_ESTABLISHED",
+  "neg-necessary-revoked": "NOT_ESTABLISHED",
+  "neg-set-changed-after-approval": "NOT_ESTABLISHED",
+  "neg-validity-not-observed": "NOT_ESTABLISHED",
+  "pos-one-alternative-valid": "ESTABLISHED",
+  "pos-undeclared-participant-invalid-is-ignored": "ESTABLISHED"
+}

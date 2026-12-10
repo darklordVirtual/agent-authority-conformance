@@ -1,0 +1,23 @@
+{
+  "action_digest": "act-1",
+  "approvals": [
+    {
+      "action_digest": "act-1",
+      "approver": "approver-1"
+    }
+  ],
+  "evaluation_time": 100,
+  "obligations": [
+    {
+      "id": "ob-1"
+    },
+    {
+      "id": "ob-safe",
+      "non_waivable": true
+    }
+  ],
+  "resolutions": [],
+  "verifier_forbidden_principals": [
+    "approver-1"
+  ]
+}

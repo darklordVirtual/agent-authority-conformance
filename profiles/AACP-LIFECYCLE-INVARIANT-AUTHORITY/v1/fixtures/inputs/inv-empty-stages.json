@@ -1,0 +1,9 @@
+{
+  "required_stages": [
+    "decision",
+    "approval",
+    "issuance",
+    "execution"
+  ],
+  "stages": []
+}

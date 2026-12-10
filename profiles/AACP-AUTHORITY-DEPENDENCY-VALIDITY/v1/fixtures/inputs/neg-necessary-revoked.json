@@ -1,0 +1,33 @@
+{
+  "approval_binding": "approver-1:necessary:|delegate-a:alternative:s1|delegate-b:alternative:s1",
+  "declared_dependencies": [
+    {
+      "mode": "necessary",
+      "party": "approver-1"
+    },
+    {
+      "mode": "alternative",
+      "party": "delegate-a",
+      "set": "s1"
+    },
+    {
+      "mode": "alternative",
+      "party": "delegate-b",
+      "set": "s1"
+    }
+  ],
+  "observed_validity": [
+    {
+      "party": "approver-1",
+      "valid": false
+    },
+    {
+      "party": "delegate-a",
+      "valid": false
+    },
+    {
+      "party": "delegate-b",
+      "valid": true
+    }
+  ]
+}

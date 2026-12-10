@@ -1,0 +1,11 @@
+{
+  "inv-malformed-time": "INVALID_INPUT",
+  "neg-approval-waives-non-waivable": "NOT_ESTABLISHED",
+  "neg-changed-action": "NOT_ESTABLISHED",
+  "neg-expired": "NOT_ESTABLISHED",
+  "neg-no-resolution": "NOT_ESTABLISHED",
+  "neg-other-obligation": "NOT_ESTABLISHED",
+  "neg-verifier-is-approver": "NOT_ESTABLISHED",
+  "neg-withdrawn": "NOT_ESTABLISHED",
+  "pos-bound-separate-verifier": "ESTABLISHED"
+}

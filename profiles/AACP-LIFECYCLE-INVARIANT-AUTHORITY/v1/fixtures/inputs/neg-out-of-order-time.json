@@ -1,0 +1,38 @@
+{
+  "required_stages": [
+    "decision",
+    "approval",
+    "issuance",
+    "execution"
+  ],
+  "stages": [
+    {
+      "action_digest": "a1",
+      "authority_basis_digest": "b1",
+      "checked_at": 10,
+      "policy_revision": "p1",
+      "stage": "decision"
+    },
+    {
+      "action_digest": "a1",
+      "authority_basis_digest": "b1",
+      "checked_at": 11,
+      "policy_revision": "p1",
+      "stage": "approval"
+    },
+    {
+      "action_digest": "a1",
+      "authority_basis_digest": "b1",
+      "checked_at": 12,
+      "policy_revision": "p1",
+      "stage": "issuance"
+    },
+    {
+      "action_digest": "a1",
+      "authority_basis_digest": "b1",
+      "checked_at": 1,
+      "policy_revision": "p1",
+      "stage": "execution"
+    }
+  ]
+}

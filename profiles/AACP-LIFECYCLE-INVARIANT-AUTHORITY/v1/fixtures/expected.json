@@ -1,0 +1,11 @@
+{
+  "inv-bad-time": "INVALID_INPUT",
+  "inv-empty-stages": "INVALID_INPUT",
+  "neg-basis-changed": "NOT_ESTABLISHED",
+  "neg-digest-changed-at-execution": "NOT_ESTABLISHED",
+  "neg-execution-check-absent": "NOT_ESTABLISHED",
+  "neg-out-of-order-time": "NOT_ESTABLISHED",
+  "neg-policy-revision-changed": "NOT_ESTABLISHED",
+  "pos-consistent": "ESTABLISHED",
+  "pos-effect-stage-unclaimed": "ESTABLISHED"
+}
