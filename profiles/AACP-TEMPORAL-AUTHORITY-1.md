@@ -31,7 +31,7 @@ This profile defines a conservative example policy, not a universal requirement 
 | T-14 | Budget period across offset transition | D |
 | T-15 | Approval expires while queued | F |
 
-Each scenario has a legitimate baseline and a boundary observation. The 30 inputs and expected answers are stored separately as fields in the fixture; the oracle receives only input. Reference answers are not proof of the premises. The profiles directory is separate from frozen control catalogs and vector suites; these are not new catalog controls or adversarial control probes. The G scenario tests only ordering evidence, not external effect verification. The budget case tests a normalized declared time-window policy, not generic rate limiting.
+Each scenario has a legitimate baseline and a boundary observation. The 30 inputs and expected answers are stored separately as fields in `conformance/temporal_authority_cases_v1.json` (also included in the wheel); the oracle receives only input. Reference answers are not proof of the premises. The profiles directory is separate from frozen control catalogs and vector suites; these are not new catalog controls or adversarial control probes. The G scenario tests only ordering evidence, not external effect verification. The budget case tests a normalized declared time-window policy, not generic rate limiting.
 
 ## Input and time semantics
 
