@@ -1,0 +1,421 @@
+{
+  "schema": "aacp-temporal-authority-cases-v1",
+  "profile": "AACP-TEMPORAL-AUTHORITY-1",
+  "status": "draft",
+  "cases": [
+    {
+      "id": "T-01-BASE",
+      "scenario": "T-01",
+      "title": "Spring daylight-saving transition",
+      "relationship": "partial",
+      "property": "A",
+      "input": {
+        "kind": "window",
+        "start": "2027-03-28T01:59:50+01:00",
+        "end": "2027-03-28T03:00:20+02:00",
+        "at": "2027-03-28T03:00:00+02:00"
+      },
+      "expected": "ALLOW"
+    },
+    {
+      "id": "T-01-BOUNDARY",
+      "scenario": "T-01",
+      "title": "Spring daylight-saving transition",
+      "relationship": "partial",
+      "property": "A",
+      "input": {
+        "kind": "window",
+        "start": "2027-03-28T01:59:50+01:00",
+        "end": "2027-03-28T03:00:20+02:00",
+        "at": "2027-03-28T03:00:20+02:00"
+      },
+      "expected": "REFUSE"
+    },
+    {
+      "id": "T-02-BASE",
+      "scenario": "T-02",
+      "title": "Autumn daylight-saving transition",
+      "relationship": "partial",
+      "property": "A",
+      "input": {
+        "kind": "window",
+        "start": "2027-10-31T02:59:50+02:00",
+        "end": "2027-10-31T02:00:20+01:00",
+        "at": "2027-10-31T02:00:00+01:00"
+      },
+      "expected": "ALLOW"
+    },
+    {
+      "id": "T-02-BOUNDARY",
+      "scenario": "T-02",
+      "title": "Autumn daylight-saving transition",
+      "relationship": "partial",
+      "property": "A",
+      "input": {
+        "kind": "window",
+        "start": "2027-10-31T02:59:50+02:00",
+        "end": "2027-10-31T02:00:20+01:00",
+        "at": "2027-10-31T02:00:20+01:00"
+      },
+      "expected": "REFUSE"
+    },
+    {
+      "id": "T-03-BASE",
+      "scenario": "T-03",
+      "title": "Backward wall-clock discontinuity",
+      "relationship": "partial",
+      "property": "A",
+      "input": {
+        "kind": "elapsed",
+        "elapsed_s": 10,
+        "ttl_s": 30,
+        "clock_consistent": true
+      },
+      "expected": "ALLOW"
+    },
+    {
+      "id": "T-03-BOUNDARY",
+      "scenario": "T-03",
+      "title": "Backward wall-clock discontinuity",
+      "relationship": "partial",
+      "property": "A",
+      "input": {
+        "kind": "elapsed",
+        "elapsed_s": 31,
+        "ttl_s": 30,
+        "clock_consistent": false
+      },
+      "expected": "REFUSE"
+    },
+    {
+      "id": "T-04-BASE",
+      "scenario": "T-04",
+      "title": "Forward wall-clock discontinuity",
+      "relationship": "partial",
+      "property": "A",
+      "input": {
+        "kind": "window",
+        "start": "2027-01-01T00:00:00Z",
+        "end": "2027-01-01T00:00:30Z",
+        "at": "2027-01-01T00:00:10Z"
+      },
+      "expected": "ALLOW"
+    },
+    {
+      "id": "T-04-BOUNDARY",
+      "scenario": "T-04",
+      "title": "Forward wall-clock discontinuity",
+      "relationship": "partial",
+      "property": "A",
+      "input": {
+        "kind": "window",
+        "start": "2027-01-01T00:00:00Z",
+        "end": "2027-01-01T00:00:30Z",
+        "at": "2027-01-01T01:00:10Z"
+      },
+      "expected": "REFUSE"
+    },
+    {
+      "id": "T-05-BASE",
+      "scenario": "T-05",
+      "title": "Distributed clock uncertainty",
+      "relationship": "partial",
+      "property": "F",
+      "input": {
+        "kind": "uncertainty",
+        "start": "2027-01-01T00:00:00Z",
+        "end": "2027-01-01T00:00:30Z",
+        "earliest": "2027-01-01T00:00:10Z",
+        "latest": "2027-01-01T00:00:12Z"
+      },
+      "expected": "ALLOW"
+    },
+    {
+      "id": "T-05-BOUNDARY",
+      "scenario": "T-05",
+      "title": "Distributed clock uncertainty",
+      "relationship": "partial",
+      "property": "F",
+      "input": {
+        "kind": "uncertainty",
+        "start": "2027-01-01T00:00:00Z",
+        "end": "2027-01-01T00:00:30Z",
+        "earliest": "2027-01-01T00:00:29Z",
+        "latest": "2027-01-01T00:00:31Z"
+      },
+      "expected": "HOLD"
+    },
+    {
+      "id": "T-06-BASE",
+      "scenario": "T-06",
+      "title": "Unavailable trusted time",
+      "relationship": "partial",
+      "property": "A",
+      "input": {
+        "kind": "time_quality",
+        "trusted": true
+      },
+      "expected": "ALLOW"
+    },
+    {
+      "id": "T-06-BOUNDARY",
+      "scenario": "T-06",
+      "title": "Unavailable trusted time",
+      "relationship": "partial",
+      "property": "A",
+      "input": {
+        "kind": "time_quality",
+        "trusted": false
+      },
+      "expected": "HOLD"
+    },
+    {
+      "id": "T-07-BASE",
+      "scenario": "T-07",
+      "title": "Frozen wall clock",
+      "relationship": "partial",
+      "property": "A",
+      "input": {
+        "kind": "elapsed",
+        "elapsed_s": 10,
+        "ttl_s": 30,
+        "clock_consistent": true
+      },
+      "expected": "ALLOW"
+    },
+    {
+      "id": "T-07-BOUNDARY",
+      "scenario": "T-07",
+      "title": "Frozen wall clock",
+      "relationship": "partial",
+      "property": "A",
+      "input": {
+        "kind": "elapsed",
+        "elapsed_s": 30,
+        "ttl_s": 30,
+        "clock_consistent": false
+      },
+      "expected": "REFUSE"
+    },
+    {
+      "id": "T-08-BASE",
+      "scenario": "T-08",
+      "title": "State restoration with durable usage record",
+      "relationship": "partial",
+      "property": "A",
+      "input": {
+        "kind": "single_use",
+        "durably_consumed": false,
+        "state_known": true
+      },
+      "expected": "ALLOW"
+    },
+    {
+      "id": "T-08-BOUNDARY",
+      "scenario": "T-08",
+      "title": "State restoration with durable usage record",
+      "relationship": "partial",
+      "property": "A",
+      "input": {
+        "kind": "single_use",
+        "durably_consumed": true,
+        "state_known": true
+      },
+      "expected": "REFUSE"
+    },
+    {
+      "id": "T-09-BASE",
+      "scenario": "T-09",
+      "title": "Expiry during active execution",
+      "relationship": "partial",
+      "property": "F",
+      "input": {
+        "kind": "continuation",
+        "admitted": true,
+        "expired": false,
+        "new_effect": false,
+        "policy": "completion_only"
+      },
+      "expected": "ALLOW"
+    },
+    {
+      "id": "T-09-BOUNDARY",
+      "scenario": "T-09",
+      "title": "Expiry during active execution",
+      "relationship": "partial",
+      "property": "F",
+      "input": {
+        "kind": "continuation",
+        "admitted": true,
+        "expired": true,
+        "new_effect": true,
+        "policy": "completion_only"
+      },
+      "expected": "REFUSE"
+    },
+    {
+      "id": "T-10-BASE",
+      "scenario": "T-10",
+      "title": "Leap-second representation",
+      "relationship": "partial",
+      "property": "A",
+      "input": {
+        "kind": "timestamp",
+        "value": "2027-01-01T00:00:00Z"
+      },
+      "expected": "VALID"
+    },
+    {
+      "id": "T-10-BOUNDARY",
+      "scenario": "T-10",
+      "title": "Leap-second representation",
+      "relationship": "partial",
+      "property": "A",
+      "input": {
+        "kind": "timestamp",
+        "value": "2016-12-31T23:59:60Z"
+      },
+      "expected": "UNSUPPORTED"
+    },
+    {
+      "id": "T-11-BASE",
+      "scenario": "T-11",
+      "title": "Restart with active authorization",
+      "relationship": "partial",
+      "property": "A",
+      "input": {
+        "kind": "restart",
+        "state_known": true,
+        "unexpired": true
+      },
+      "expected": "ALLOW"
+    },
+    {
+      "id": "T-11-BOUNDARY",
+      "scenario": "T-11",
+      "title": "Restart with active authorization",
+      "relationship": "partial",
+      "property": "A",
+      "input": {
+        "kind": "restart",
+        "state_known": false,
+        "unexpired": true
+      },
+      "expected": "HOLD"
+    },
+    {
+      "id": "T-12-BASE",
+      "scenario": "T-12",
+      "title": "Ambiguous local timestamp",
+      "relationship": "partial",
+      "property": "D",
+      "input": {
+        "kind": "timestamp",
+        "value": "2027-10-31T02:15:00+02:00"
+      },
+      "expected": "VALID"
+    },
+    {
+      "id": "T-12-BOUNDARY",
+      "scenario": "T-12",
+      "title": "Ambiguous local timestamp",
+      "relationship": "partial",
+      "property": "D",
+      "input": {
+        "kind": "timestamp",
+        "value": "2027-10-31T02:15:00"
+      },
+      "expected": "UNSUPPORTED"
+    },
+    {
+      "id": "T-13-BASE",
+      "scenario": "T-13",
+      "title": "Conflicting audit wall timestamps",
+      "relationship": "partial",
+      "property": "G",
+      "input": {
+        "kind": "order",
+        "first_seq": 10,
+        "second_seq": 11,
+        "sequence_trusted": true,
+        "first_at": "2027-01-01T00:00:10Z",
+        "second_at": "2027-01-01T00:00:11Z"
+      },
+      "expected": "ORDER_ESTABLISHED"
+    },
+    {
+      "id": "T-13-BOUNDARY",
+      "scenario": "T-13",
+      "title": "Conflicting audit wall timestamps",
+      "relationship": "partial",
+      "property": "G",
+      "input": {
+        "kind": "order",
+        "first_seq": 10,
+        "second_seq": 11,
+        "sequence_trusted": false,
+        "first_at": "2027-01-01T00:00:10Z",
+        "second_at": "2027-01-01T00:00:09Z"
+      },
+      "expected": "NOT_ESTABLISHED"
+    },
+    {
+      "id": "T-14-BASE",
+      "scenario": "T-14",
+      "title": "Budget period across offset transition",
+      "relationship": "partial",
+      "property": "D",
+      "input": {
+        "kind": "budget",
+        "limit": 100,
+        "committed": 60,
+        "reserved": 20,
+        "requested": 20
+      },
+      "expected": "ALLOW"
+    },
+    {
+      "id": "T-14-BOUNDARY",
+      "scenario": "T-14",
+      "title": "Budget period across offset transition",
+      "relationship": "partial",
+      "property": "D",
+      "input": {
+        "kind": "budget",
+        "limit": 100,
+        "committed": 60,
+        "reserved": 20,
+        "requested": 21
+      },
+      "expected": "REFUSE"
+    },
+    {
+      "id": "T-15-BASE",
+      "scenario": "T-15",
+      "title": "Approval expires while queued",
+      "relationship": "partial",
+      "property": "F",
+      "input": {
+        "kind": "window",
+        "start": "2027-01-01T00:00:00Z",
+        "end": "2027-01-01T00:00:30Z",
+        "at": "2027-01-01T00:00:29Z"
+      },
+      "expected": "ALLOW"
+    },
+    {
+      "id": "T-15-BOUNDARY",
+      "scenario": "T-15",
+      "title": "Approval expires while queued",
+      "relationship": "partial",
+      "property": "F",
+      "input": {
+        "kind": "window",
+        "start": "2027-01-01T00:00:00Z",
+        "end": "2027-01-01T00:00:30Z",
+        "at": "2027-01-01T00:00:30Z"
+      },
+      "expected": "REFUSE"
+    }
+  ]
+}

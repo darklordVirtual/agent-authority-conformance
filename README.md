@@ -144,6 +144,7 @@ The reference rules consume **already accepted evidence**. They do not authentic
 | [`SPECIFICATION.md`](SPECIFICATION.md) · [`schema/assessment.schema.json`](schema/assessment.schema.json) | Preserved v0.1 specification and schema |
 | [`schema/`](schema/) | Assessment, adapter, run and lab schemas |
 | [`profiles/`](profiles/) | Bounded, implementation-neutral reproduction profiles |
+| [`AACP-TEMPORAL-AUTHORITY-1`](profiles/AACP-TEMPORAL-AUTHORITY-1.md) | Draft synthetic temporal authority reproduction profile |
 | [`adapters/`](adapters/) | Committed, hash-pinned adapters for public artifacts |
 | [`conformance/`](conformance/) | Validation, reference inference, mutations, invariants, coverage |
 | [`conformance/lab/`](conformance/lab/) | Run protocol: scope, pin, consent, freeze, run, package, rerun |
