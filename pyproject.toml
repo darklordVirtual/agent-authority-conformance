@@ -25,3 +25,4 @@ packages = ["aacp", "aacp.schemas", "conformance", "conformance.lab", "conforman
 
 [tool.setuptools.package-data]
 "aacp.schemas" = ["*.json"]
+"conformance" = ["temporal_authority_cases_v1.json"]
